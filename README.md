@@ -10,7 +10,7 @@ Requires Python 3.10+ and NumPy. No credentials, GPU or deep-learning framework 
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 
@@ -53,21 +53,9 @@ The report also includes smoothed-minus-baseline deltas and training loss histor
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    D[Official checked IDX data or synthetic fixture] --> S[Shared train and held-out examples]
-    I[Identical seeded parameters] --> B[Baseline cross entropy]
-    I --> L[Smoothed cross entropy]
-    S --> B
-    S --> L
-    O[Shared epoch and minibatch order] --> B
-    O --> L
-    B --> E[Hard-label evaluation]
-    L --> E
-    E --> R[JSON and HTML comparison]
-```
+![Label smoothing and calibration · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
