@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="858" height="596" viewBox="0 0 858 596" role="img" aria-labelledby="title description">
+  <title id="title">Label smoothing and calibration · Architecture and data flow</title>
+  <desc id="description">Official checked IDX data or synthetic fixture → Shared train and held-out examples. Identical seeded parameters → Baseline cross entropy. Identical seeded parameters → Smoothed cross entropy. Shared train and held-out examples → Baseline cross entropy. Shared train and held-out examples → Smoothed cross entropy. Shared epoch and minibatch order → Baseline cross entropy. Shared epoch and minibatch order → Smoothed cross entropy. Baseline cross entropy → Hard-label evaluation. Smoothed cross entropy → Hard-label evaluation. Hard-label evaluation → JSON and HTML comparison.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="856" height="594" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M150,76.33 C150,85.96 150,96.5 150,106.72" class="edge-bg"/><path d="M150,76.33 C150,85.96 150,96.5 150,106.72" class="edge"/><polygon class="arrow" points="153.61,106.57 150,116.87 146.4,106.57"/></g>
+    <g class="gray"><path d="M380.81,197.34 C363.63,208.96 344.6,221.83 327.05,233.71" class="edge-bg"/><path d="M380.81,197.34 C363.63,208.96 344.6,221.83 327.05,233.71" class="edge"/><polygon class="arrow" points="329.28,236.55 318.73,239.33 325.24,230.58"/></g>
+    <g class="gray"><path d="M480.48,197.34 C493.92,208.62 508.77,221.09 522.57,232.67" class="edge-bg"/><path d="M480.48,197.34 C493.92,208.62 508.77,221.09 522.57,232.67" class="edge"/><polygon class="arrow" points="524.78,229.82 530.35,239.2 520.14,235.34"/></g>
+    <g class="gray"><path d="M187.66,197.34 C198.82,208.4 211.12,220.59 222.61,231.98" class="edge-bg"/><path d="M187.66,197.34 C198.82,208.4 211.12,220.59 222.61,231.98" class="edge"/><polygon class="arrow" points="224.87,229.15 229.65,238.96 219.79,234.27"/></g>
+    <g class="gray"><path d="M287.92,197.5 C335.53,210.44 388.82,224.93 436.33,237.85" class="edge-bg"/><path d="M287.92,197.5 C335.53,210.44 388.82,224.93 436.33,237.85" class="edge"/><polygon class="arrow" points="437.1,234.32 446.1,240.5 435.21,241.28"/></g>
+    <g class="gray"><path d="M572.1,193.38 C567.68,194.61 563.3,195.82 559,197 509.59,210.61 455.38,225.15 407.17,237.95" class="edge-bg"/><path d="M572.1,193.38 C567.68,194.61 563.3,195.82 559,197 509.59,210.61 455.38,225.15 407.17,237.95" class="edge"/><polygon class="arrow" points="408.09,241.43 397.21,240.59 406.24,234.46"/></g>
+    <g class="gray"><path d="M651.34,197.34 C640.19,208.4 627.88,220.59 616.4,231.98" class="edge-bg"/><path d="M651.34,197.34 C640.19,208.4 627.88,220.59 616.4,231.98" class="edge"/><polygon class="arrow" points="619.21,234.27 609.36,238.96 614.13,229.15"/></g>
+    <g class="gray"><path d="M311.91,310.3 C327.57,321.67 345.28,334.52 361.72,346.45" class="edge-bg"/><path d="M311.91,310.3 C327.57,321.67 345.28,334.52 361.72,346.45" class="edge"/><polygon class="arrow" points="363.46,343.25 369.68,352.22 359.22,349.09"/></g>
+    <g class="gray"><path d="M526.8,310.3 C511.03,321.67 493.2,334.52 476.65,346.45" class="edge-bg"/><path d="M526.8,310.3 C511.03,321.67 493.2,334.52 476.65,346.45" class="edge"/><polygon class="arrow" points="479.1,349.13 468.63,352.23 474.88,343.28"/></g>
+    <g class="gray"><path d="M419,423.26 C419,432.73 419,443.27 419,453.55" class="edge-bg"/><path d="M419,423.26 C419,432.73 419,443.27 419,453.55" class="edge"/><polygon class="arrow" points="422.61,453.54 419,463.84 415.4,453.54"/></g>
+    <g class="ink"><rect class="node" x="3" y="0" width="294" height="76" rx="14"/><circle class="well" cx="34" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(20.8,24.8) scale(.55)"/><text x="171" y="32.5" class="main">Official checked IDX data</text><text x="171" y="55.5" class="main">or synthetic fixture</text></g>
+    <g class="violet"><rect class="node" x="0" y="121" width="300" height="76" rx="14"/><circle class="well" cx="31" cy="159" r="20"/><use xlink:href="#i-tune" transform="translate(17.8,145.8) scale(.55)"/><text x="171" y="153.5" class="main">Shared train and held-out</text><text x="171" y="176.5" class="main">examples</text></g>
+    <g class="ink"><rect class="node" x="327" y="121" width="218" height="76" rx="14"/><circle class="well" cx="358" cy="159" r="20"/><use xlink:href="#i-tune" transform="translate(344.8,145.8) scale(.55)"/><text x="457" y="153.5" class="main">Identical seeded</text><text x="457" y="176.5" class="main">parameters</text></g>
+    <g class="violet"><rect class="node" x="131" y="242" width="270" height="68" rx="14"/><circle class="well" cx="162" cy="276" r="20"/><use xlink:href="#i-scale" transform="translate(148.8,262.8) scale(.55)"/><text x="287" y="282" class="main">Baseline cross entropy</text></g>
+    <g class="green"><rect class="node" x="428.5" y="242" width="289" height="68" rx="14"/><circle class="well" cx="459.5" cy="276" r="20"/><use xlink:href="#i-scale" transform="translate(446.3,262.8) scale(.55)"/><text x="594" y="282" class="main">Smoothed cross entropy</text></g>
+    <g class="ink"><rect class="node" x="572.5" y="121" width="233" height="76" rx="14"/><circle class="well" cx="603.5" cy="159" r="20"/><use xlink:href="#i-doc" transform="translate(590.3,145.8) scale(.55)"/><text x="710" y="153.5" class="main">Shared epoch and</text><text x="710" y="176.5" class="main">minibatch order</text></g>
+    <g class="violet"><rect class="node" x="287" y="355" width="264" height="68" rx="14"/><circle class="well" cx="318" cy="389" r="20"/><use xlink:href="#i-scale" transform="translate(304.8,375.8) scale(.55)"/><text x="440" y="395" class="main">Hard-label evaluation</text></g>
+    <g class="ink"><rect class="node" x="309.5" y="468" width="219" height="76" rx="14"/><circle class="well" cx="340.5" cy="506" r="20"/><use xlink:href="#i-scale" transform="translate(327.3,492.8) scale(.55)"/><text x="440" y="500.5" class="main">JSON and HTML</text><text x="440" y="523.5" class="main">comparison</text></g>
+  </g>
+</svg>
