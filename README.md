@@ -32,8 +32,8 @@ Every run writes measured metrics to `results/paired.json` and a standalone `res
 
 - A one-hidden-layer ReLU network maps pixels to 64 hidden units and ten output logits. SGD has no momentum, dropout, data augmentation, weight decay or stochastic layers.
 - Both classifiers use the same initialization seed, training/test subsets, epoch permutations, batches, learning rate and training duration. Only the loss targets differ. Parameter hashes and the shared ordering hash are recorded in the report.
-- For ten classes, smoothed targets are `q = (1 - alpha) * one_hot(y) + alpha / 10`. At `alpha=0.1`, the true class has mass `0.91` and each other class `0.01`. This convention spreads smoothing mass over all classes.
-- The loss uses stable log-softmax. Its gradient with respect to the logits is `(softmax(logits) - q) / batch_size`. Backpropagation and updates are implemented directly in NumPy.
+- For true label $`y`$ and class $`j`$, the smoothed target is $`q_j=(1-\alpha)\mathbf{1}_{j=y}+\alpha/10`$. At $`\alpha=0.1`$, the true class has mass $`0.91`$ and each other class $`0.01`$. This convention spreads smoothing mass over all classes.
+- The loss uses stable log-softmax. For a batch of size $`B`$, the gradient with respect to each example’s logits $`z`$ is $`\nabla_z L=\frac{\mathrm{softmax}(z)-q}{B}`$. Backpropagation and updates are implemented directly in NumPy.
 - Fashion-MNIST subsets are sampled without replacement from the official training and test splits. Pixel values are divided by 255; no test information is used to fit preprocessing or tune hyperparameters. Evaluation always uses the original hard labels.
 
 Use `--smoothing`, `--hidden`, `--rate`, `--epochs`, `--batch-size` and `--seed` to control the run. For a scientific comparison, select hyperparameters on a separate training validation split, evaluate the test set once, and repeat paired comparisons across multiple seeds. This minimal experiment does not automate model selection or statistical significance tests.
